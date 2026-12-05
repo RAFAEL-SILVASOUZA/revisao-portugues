@@ -1,0 +1,6 @@
+# pastas de trabalho/ferramentas (não fazem parte do material de estudo)
+_paginas/
+_tools/
+mcp-pdf-reader/
+__pycache__/
+*.pyc

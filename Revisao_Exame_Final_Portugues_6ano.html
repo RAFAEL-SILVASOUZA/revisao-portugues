@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Revisão · Exame Final de Língua Portuguesa · 6º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#EFE3CB;
+    --paper:#FFF9EC;
+    --ink:#221F1A;
+    --ink-soft:#5C564B;
+    --sea:#0E7C8A;
+    --sun:#E06009;
+    --mato:#3E7C4F;
+    --plum:#8A4FA8;
+    --blood:#B5122B;
+    --butter:#F7C948;
+    --ok:#2E7D46;
+    --bad:#C02929;
+    --line:2px solid var(--ink);
+    --shadow:4px 4px 0 rgba(34,31,26,.85);
+    --shadow-soft:2px 2px 0 rgba(34,31,26,.25);
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  body{
+    margin:0;
+    background:var(--kraft);
+    background-image:repeating-linear-gradient(-45deg, rgba(34,31,26,.022) 0 2px, transparent 2px 9px);
+    color:var(--ink);
+    font-family:"Nunito","Segoe UI",system-ui,sans-serif;
+    font-size:16.5px;
+    line-height:1.65;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 70px}
+
+  /* ---------- masthead (caderno da escola) ---------- */
+  .masthead{
+    margin:22px 0 16px;
+    background:var(--paper);
+    border:var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .masthead .top{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 18px;
+    border-bottom:var(--line);
+    background:var(--butter);
+  }
+  .crest{
+    width:52px;height:52px;flex:0 0 52px;
+    border:var(--line);border-radius:50%;
+    background:var(--paper);
+    display:grid;place-items:center;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;
+  }
+  .masthead .top h1{
+    margin:0;font-family:"Baloo 2",sans-serif;font-weight:800;
+    font-size:21px;letter-spacing:.4px;line-height:1.15;
+  }
+  .masthead .top p{margin:0;font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+  .meta{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:0;margin:0;
+  }
+  .meta div{padding:9px 18px;border-bottom:1.5px solid rgba(34,31,26,.35)}
+  .meta div:nth-child(odd){border-right:1.5px solid rgba(34,31,26,.35)}
+  .meta dt{font-size:12px;font-weight:800;color:var(--ink-soft);margin:0}
+  .meta dd{margin:0;font-weight:700;font-size:14.5px}
+
+  /* ---------- abas ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:40;
+    background:rgba(239,227,203,.94);
+    backdrop-filter:blur(6px);
+    border-bottom:var(--line);
+    padding:10px 0;
+    margin-bottom:28px;
+  }
+  .tabs-in{max-width:920px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;padding:0 18px}
+  .tab{
+    font-family:"Baloo 2",sans-serif;font-weight:700;font-size:14.5px;
+    padding:6px 14px;border:var(--line);border-radius:999px;
+    background:var(--paper);color:var(--ink);
+    cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+    box-shadow:var(--shadow-soft);
+    transition:transform .12s ease, background .12s ease;
+  }
+  .tab .dot{width:10px;height:10px;border-radius:50%;background:var(--ac,var(--ink));border:1.5px solid var(--ink)}
+  .tab:hover{transform:translateY(-1px)}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  :focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+
+  /* ---------- painéis ---------- */
+  .panel{display:none}
+  .panel.active{display:block;animation:pop .28s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--paper);
+    border:var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px 24px;margin:0 0 24px;
+  }
+  .card.soft{box-shadow:var(--shadow-soft)}
+  .card h3{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;margin:0 0 8px;line-height:1.2}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+
+  .sec-head{display:flex;align-items:center;gap:14px;margin:4px 0 20px}
+  .sec-head .badge{
+    width:54px;height:54px;flex:0 0 54px;
+    border:var(--line);border-radius:14px;
+    background:var(--ac,var(--ink));
+    display:grid;place-items:center;
+    box-shadow:var(--shadow-soft);
+    font-size:26px;
+  }
+  .sec-head h2{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:32px;margin:0;line-height:1.05}
+  .sec-sub{color:var(--ink-soft);margin:4px 0 0;font-size:14.5px;font-weight:700}
+
+  #charges{--ac:var(--sea)}
+  #cordel{--ac:var(--sun)}
+  #fato{--ac:var(--mato)}
+  #campanha{--ac:var(--blood)}
+  #simulado{--ac:var(--ink)}
+  #cartoes{--ac:var(--plum)}
+  #inicio{--ac:var(--butter)}
+
+  .qtag{
+    display:inline-block;background:var(--ac,var(--ink));color:#fff;
+    font-family:"Baloo 2",sans-serif;font-weight:700;font-size:13px;
+    padding:2px 12px;border-radius:999px;border:1.5px solid var(--ink);
+    margin-bottom:10px;
+  }
+  .q-text{font-weight:800}
+
+  /* observações numeradas */
+  .obs{margin:12px 0;padding-left:0;list-style:none;counter-reset:obs}
+  .obs li{counter-increment:obs;position:relative;padding-left:40px;margin:9px 0}
+  .obs li::before{
+    content:counter(obs);position:absolute;left:0;top:3px;
+    width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;
+    background:var(--butter);display:grid;place-items:center;
+    font-weight:800;font-size:13px;font-family:"Baloo 2",sans-serif;
+  }
+
+  /* caixa de resposta modelo */
+  .reveal{border:2px dashed var(--ink);border-radius:10px;padding:14px 16px;margin:14px 0;background:rgba(247,201,72,.14)}
+  .reveal-body[hidden]{display:none}
+  .model{background:var(--paper);border-left:6px solid var(--ac,var(--ink));padding:12px 16px;border-radius:8px;margin-top:10px}
+  .model .t{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;margin:0 0 4px}
+
+  .btn{
+    font-family:"Baloo 2",sans-serif;font-weight:700;font-size:15px;
+    padding:8px 16px;border:var(--line);border-radius:10px;
+    background:var(--paper);color:var(--ink);cursor:pointer;
+    box-shadow:var(--shadow-soft);
+    transition:transform .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px);box-shadow:none}
+  .btn.primary{background:var(--ac,var(--ink));color:#fff}
+  .btn.small{font-size:13.5px;padding:5px 12px}
+
+  .dica{
+    border:var(--line);border-radius:10px;
+    background:rgba(247,201,72,.28);
+    padding:12px 16px;margin:14px 0 0;
+  }
+  .dica .t{font-family:"Baloo 2",sans-serif;font-weight:800}
+
+  /* múltipla escolha */
+  .opts{display:grid;gap:8px;margin:12px 0}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;text-align:left;
+    font:inherit;font-weight:600;
+    padding:10px 14px;border:var(--line);border-radius:10px;
+    background:var(--paper);cursor:pointer;box-shadow:var(--shadow-soft);
+    transition:transform .12s ease;
+  }
+  .opt .let{font-family:"Baloo 2",sans-serif;font-weight:800;min-width:20px}
+  .opt:hover:not(:disabled){transform:translateY(-1px)}
+  .opt:disabled{cursor:default}
+  .opt.ok{background:#DDEEDF;border-color:var(--ok);box-shadow:2px 2px 0 var(--ok)}
+  .opt.no{background:#F6DDDD;border-color:var(--bad);box-shadow:2px 2px 0 var(--bad)}
+  .opt.show{outline:3px solid var(--ok);outline-offset:2px}
+  .why{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:rgba(34,31,26,.06);border-left:5px solid var(--ac,var(--ink));font-size:15px}
+  .why[hidden]{display:none}
+
+  /* jogo fato x opinião */
+  .fo-row{border:var(--line);border-radius:10px;background:var(--paper);padding:12px 16px;margin:10px 0;box-shadow:var(--shadow-soft)}
+  .fo-row p{margin:0 0 8px;font-weight:700}
+  .fo-btns{display:flex;gap:8px}
+  .fo-btn{
+    width:44px;height:44px;border:var(--line);border-radius:50%;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px;
+    background:var(--paper);cursor:pointer;
+  }
+  .fo-btn.ok{background:#DDEEDF;border-color:var(--ok)}
+  .fo-btn.no{background:#F6DDDD;border-color:var(--bad)}
+  .fo-row .why[hidden]{display:none}
+  .fo-result{border:var(--line);border-radius:10px;background:var(--butter);padding:12px 16px;margin:12px 0 0;font-weight:700}
+  .fo-result[hidden]{display:none}
+
+  /* diagrama multissemiótico */
+  .semio{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+  .semio .chip{border:var(--line);border-radius:10px;background:var(--paper);padding:8px 12px;font-weight:700;box-shadow:var(--shadow-soft)}
+  .semio .op{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px}
+  .semio .chip.result{background:var(--butter)}
+
+  /* tabelas */
+  .tbl{width:100%;border-collapse:collapse;margin:12px 0}
+  .tbl th,.tbl td{border:1.5px solid var(--ink);padding:8px 10px;text-align:left;font-size:14.5px;vertical-align:top}
+  .tbl th{background:var(--butter);font-family:"Baloo 2",sans-serif;font-weight:700}
+  .tbl td:first-child{font-weight:700}
+
+  /* cordel */
+  .cordel{border:var(--line);border-radius:10px;background:var(--paper);padding:18px 22px;box-shadow:var(--shadow-soft);margin:14px 0}
+  .cordel h4{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;text-align:center;margin:0 0 12px}
+  .cordel p{margin:0 0 10px;font-weight:600}
+  .cordel p:last-child{margin-bottom:0}
+  mark{background:rgba(224,96,9,.30);border-radius:4px;padding:0 3px;font-weight:800}
+
+  /* figuras */
+  figure.art{margin:16px 0;border:var(--line);border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow-soft)}
+  figure.art svg{display:block;width:100%;height:auto}
+  figure.art figcaption{padding:8px 14px;border-top:var(--line);font-size:13.5px;color:var(--ink-soft);background:var(--paper);font-weight:700}
+
+  /* vocabulário */
+  .vocab{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0}
+  .vocab .v{border:var(--line);border-radius:10px;background:var(--paper);padding:12px 16px;box-shadow:var(--shadow-soft)}
+  .vocab h4{margin:0 0 4px;font-family:"Baloo 2",sans-serif;font-size:17px;font-weight:800}
+  .vocab p{margin:0;font-size:14.5px}
+
+  /* hero / início */
+  .hero-art{margin:0 0 18px;border:var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-soft);background:var(--paper)}
+  .hero-art svg{display:block;width:100%;height:auto}
+  .hero h2{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:40px;line-height:1.05;margin:0 0 10px}
+  .hero .lead{font-size:17.5px;max-width:62ch}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+  .chip-link{
+    border:var(--line);border-radius:999px;padding:7px 14px;
+    background:var(--paper);font-family:"Baloo 2",sans-serif;font-weight:700;font-size:14.5px;
+    cursor:pointer;box-shadow:var(--shadow-soft);display:inline-flex;align-items:center;gap:8px;
+  }
+  .chip-link .n{background:var(--ac,var(--butter));color:#fff;border-radius:999px;padding:1px 9px;border:1.5px solid var(--ink);font-size:12.5px}
+  .steps{counter-reset:step;display:grid;gap:12px;margin:12px 0 0}
+  .step{display:flex;gap:14px;align-items:flex-start;border:var(--line);border-radius:10px;background:var(--paper);padding:12px 16px;box-shadow:var(--shadow-soft)}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    flex:0 0 30px;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;
+    background:var(--butter);display:grid;place-items:center;
+    font-weight:800;font-family:"Baloo 2",sans-serif;
+  }
+  .step p{margin:0}
+  .step strong{font-family:"Baloo 2",sans-serif}
+
+  /* simulado / placar */
+  .score{border:var(--line);border-radius:12px;background:var(--paper);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:22px}
+  .score .big{font-family:"Baloo 2",sans-serif;font-size:30px;font-weight:800;line-height:1}
+  .score .msg{margin:6px 0 0;font-weight:700;color:var(--ink-soft)}
+  .bar{height:14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden;margin:10px 0 4px}
+  .bar i{display:block;height:100%;background:var(--ok);width:0%;transition:width .4s ease}
+  .selfbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .disc.marked-ok{border-left:8px solid var(--ok)}
+  .disc.marked-rev{border-left:8px solid var(--butter)}
+
+  /* flashcards */
+  .fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .fc{perspective:900px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit}
+  .fc-inner{display:block;position:relative;min-height:160px;transform-style:preserve-3d;transition:transform .45s ease}
+  .fc.flipped .fc-inner{transform:rotateY(180deg)}
+  .fc-face{
+    position:absolute;inset:0;backface-visibility:hidden;
+    border:var(--line);border-radius:12px;padding:14px 16px;
+    box-shadow:var(--shadow-soft);
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .fc-front{background:var(--paper);align-items:center;text-align:center;gap:6px}
+  .fc-front .w{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;line-height:1.15}
+  .fc-front .h{font-size:12.5px;color:var(--ink-soft);font-weight:700}
+  .fc-back{background:var(--butter);transform:rotateY(180deg);font-size:14.5px;font-weight:600}
+
+  .foot{margin-top:44px;text-align:center;color:var(--ink-soft);font-size:14px;font-weight:700}
+
+  @media (max-width:560px){
+    .hero h2{font-size:32px}
+    .sec-head h2{font-size:26px}
+    .card{padding:18px 16px}
+    .meta div:nth-child(odd){border-right:0}
+  }
+  @media print{
+    .tabs,.btn,.selfbtns,.fo-btns,.opts .opt:disabled{display:none !important}
+    .panel{display:block !important;animation:none}
+    .reveal-body[hidden],.why[hidden],.fo-result[hidden]{display:block !important}
+    body{background:#fff}
+    .card,.masthead{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="top">
+      <div class="crest">COP</div>
+      <div>
+        <h1>Colégio Ordem e Progresso</h1>
+        <p>Caderno de revisão · feito com carinho para o exame final</p>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>Disciplina</dt><dd>Língua Portuguesa</dd></div>
+      <div><dt>Turma</dt><dd>6º ano</dd></div>
+      <div><dt>Período letivo</dt><dd>4º Bimestre · 2026</dd></div>
+      <div><dt>Professora</dt><dd>Anne Caroline M. Soares</dd></div>
+      <div><dt>Atividade</dt><dd>Revisão para Exame Final</dd></div>
+      <div><dt>Prova</dt><dd>03/12/2026</dd></div>
+    </dl>
+  </header>
+
+  <div class="tabs">
+    <div class="tabs-in" role="tablist" aria-label="Temas da revisão">
+      <button class="tab" role="tab" aria-selected="true" data-target="inicio" style="--ac:var(--butter)"><span class="dot"></span>Início</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="charges" style="--ac:var(--sea)"><span class="dot"></span>Charges · Q1–4</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="cordel" style="--ac:var(--sun)"><span class="dot"></span>Cordel · Q5–6</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="fato" style="--ac:var(--mato)"><span class="dot"></span>Fato × Opinião · Q7</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="campanha" style="--ac:var(--blood)"><span class="dot"></span>Cartaz · Q8</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="simulado" style="--ac:var(--ink)"><span class="dot"></span>Simulado</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="cartoes" style="--ac:var(--plum)"><span class="dot"></span>Cartões</button>
+    </div>
+  </div>
+
+  <main>
+  <!-- ============ INÍCIO ============ -->
+  <section class="panel active" id="inicio" role="tabpanel">
+    <div class="hero">
+      <div class="hero-art">
+        <svg viewBox="0 0 900 150" role="img" aria-label="Desenho em estilo xilogravura: sol, mandacaru, casa e livros">
+          <rect width="900" height="150" fill="#F6E7C6"/>
+          <circle cx="790" cy="52" r="30" fill="#E06009" stroke="#221F1A" stroke-width="3"/>
+          <g stroke="#221F1A" stroke-width="3" stroke-linecap="round">
+            <line x1="790" y1="8" x2="790" y2="16"/><line x1="790" y1="88" x2="790" y2="96"/>
+            <line x1="746" y1="52" x2="754" y2="52"/><line x1="826" y1="52" x2="834" y2="52"/>
+            <line x1="759" y1="21" x2="765" y2="27"/><line x1="815" y1="77" x2="821" y2="83"/>
+            <line x1="821" y1="21" x2="815" y2="27"/><line x1="765" y1="77" x2="759" y2="83"/>
+          </g>
+          <rect y="118" width="900" height="32" fill="#E0B36A"/>
+          <line y1="118" x2="900" y2="118" stroke="#221F1A" stroke-width="3"/>
+          <g fill="#3E7C4F" stroke="#221F1A" stroke-width="3">
+            <rect x="70" y="52" width="16" height="70" rx="8"/>
+            <rect x="46" y="70" width="14" height="12" rx="6"/>
+            <rect x="46" y="46" width="12" height="34" rx="6"/>
+            <rect x="86" y="78" width="14" height="12" rx="6"/>
+            <rect x="88" y="54" width="12" height="34" rx="6"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M180 118 v-44 M180 84 l-16 -18 M180 92 l18 -20 M180 74 l-8 -14"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="3">
+            <polygon points="300,118 360,74 420,118" fill="#E77E93"/>
+            <rect x="316" y="96" width="18" height="22" fill="#FFF9EC"/>
+            <rect x="382" y="96" width="18" height="22" fill="#FFF9EC"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="3">
+            <rect x="500" y="94" width="52" height="24" fill="#0E7C8A"/>
+            <rect x="506" y="84" width="52" height="12" fill="#F7C948"/>
+            <rect x="512" y="74" width="40" height="10" fill="#B5122B"/>
+          </g>
+          <g font-family="Baloo 2, sans-serif" font-weight="800" fill="#221F1A">
+            <text x="640" y="70" font-size="26">Revisão</text>
+            <text x="640" y="100" font-size="26">do exame final</text>
+          </g>
+        </svg>
+      </div>
+      <h2>Bora virar esse jogo!</h2>
+      <p class="lead">Este caderno interativo prepara você para o <strong>Exame Final de Língua Portuguesa</strong>. Cada questão da prova vira uma parada de estudo: explicação simples, desenho, resposta modelo e prática. Estude um tema por dia e chegue na prova com confiança.</p>
+      <div class="chips">
+        <button class="chip-link" data-goto="charges"><span class="n">Q1–4</span>Charges</button>
+        <button class="chip-link" data-goto="cordel"><span class="n">Q5–6</span>Cordel</button>
+        <button class="chip-link" data-goto="fato"><span class="n">Q7</span>Fato × Opinião</button>
+        <button class="chip-link" data-goto="campanha"><span class="n">Q8</span>Cartaz de doação</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Como usar esta revisão</h3>
+      <div class="steps">
+        <div class="step"><p><strong>Leia e entenda.</strong> Abra cada tema na barra de abas. Primeiro leia “O que é”, depois observe o desenho e a leitura guiada.</p></div>
+        <div class="step"><p><strong>Tente sozinho antes de olhar.</strong> Responda no caderno, depois abra a “resposta modelo” e compare. Errar aqui é treinar para acertar na prova.</p></div>
+        <div class="step"><p><strong>Treine e simule.</strong> Jogue o “Fato ou Opinião?”, faça os cartões e termine com o Simulado, marcando seu resultado.</p></div>
+      </div>
+    </div>
+
+    <div class="card soft">
+      <h3>No dia da prova</h3>
+      <ul class="obs">
+        <li>Leia a prova inteira primeiro e comece pelas questões que você domina: isso garante pontos e calma.</li>
+        <li>Nas questões de <strong>aberta</strong> (rescrever/explicar), responda com <strong>frases completas</strong> e use as palavras do texto e do desenho.</li>
+        <li>Nas de <strong>múltipla escolha</strong>, elimine primeiro as alternativas absurdas; sobrando duas, releia o enunciado procurando a palavra-chave.</li>
+        <li>Grife no enunciado o que ele pede: <em>explique, classifique, relacione, assinale</em> — cada verbo é uma instrução diferente.</li>
+      </ul>
+    </div>
+  </section>
+  <!-- ============ CHARGES ============ -->
+  <section class="panel" id="charges" role="tabpanel">
+    <div class="sec-head">
+      <div class="badge">🖼️</div>
+      <div>
+        <h2>Charges: rir para pensar</h2>
+        <p class="sec-sub">Questões 1 a 4 · gênero charge e linguagem multissemiótica</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>O que é uma charge?</h3>
+      <p>Charge é uma <strong>história curtinha, quase sempre com desenho e balões de fala</strong>, que pega um fato do dia a dia — político, social ou do cotidiano — e o critica com <strong>humor e ironia</strong>. Ela exagera os traços dos personagens e das situações (isso é <strong>caricatura</strong>) para provocar reflexão e riso ao mesmo tempo.</p>
+      <div class="vocab">
+        <div class="v"><h4>Caricatura</h4><p>Desenho que exagera os traços (do rosto, do corpo, do comportamento) para criar humor ou crítica.</p></div>
+        <div class="v"><h4>Sátira</h4><p>Recurso que usa o humor e a ironia para criticar defeitos das pessoas e dos fatos sociais, convidando o leitor a pensar.</p></div>
+        <div class="v"><h4>Ironia</h4><p>Dizer o contrário do que se pensa, ou dar destaque ao absurdo de uma situação, para criticá-la de forma indireta.</p></div>
+        <div class="v"><h4>Multissemiótica</h4><p>Que usa mais de um sistema de signos: na charge, a palavra (balões) + a imagem (desenho) juntas.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="qtag">Questão 1</span>
+      <p class="q-text">A charge acima apresenta um problema que assola a sociedade brasileira. Explique qual seria e como a charge sugere a resolução.</p>
+      <figure class="art">
+        <svg viewBox="0 0 560 400" role="img" aria-label="Recriação da charge 1: casa quase submersa em uma montanha de lixo, com duas pessoas no telhado conversando em balões">
+          <rect width="560" height="400" fill="#DDF0F2"/>
+          <ellipse cx="90" cy="46" rx="42" ry="14" fill="#FFFFFF" opacity=".85"/>
+          <ellipse cx="480" cy="120" rx="36" ry="12" fill="#FFFFFF" opacity=".7"/>
+          <path d="M0 300 Q60 262 120 292 T240 286 T360 292 T480 282 T560 296 L560 400 L0 400 Z" fill="#8A9B8A"/>
+          <path d="M0 330 Q80 306 160 326 T320 322 T480 326 T560 320 L560 400 L0 400 Z" fill="#6E7F6E"/>
+          <g stroke="#221F1A" stroke-width="2">
+            <rect x="86" y="262" width="14" height="36" rx="5" fill="#7FB6D9"/>
+            <rect x="90" y="252" width="6" height="12" fill="#7FB6D9"/>
+            <rect x="196" y="270" width="22" height="28" rx="4" fill="#C7CCD1"/>
+            <circle cx="320" cy="282" r="13" fill="#E06009"/>
+            <path d="M410 268 q18 -12 34 0 q10 8 2 18 h-38 q-8 -10 2 -18 z" fill="#5F6B76"/>
+            <rect x="498" y="258" width="12" height="32" rx="5" fill="#9AD0EC"/>
+          </g>
+          <g stroke="#6B4A2F" stroke-width="6" stroke-linecap="round">
+            <line x1="118" y1="192" x2="140" y2="262"/><line x1="136" y1="186" x2="158" y2="256"/><line x1="112" y1="212" x2="152" y2="204"/>
+          </g>
+          <polygon points="150,268 285,180 420,268" fill="#E77E93" stroke="#221F1A" stroke-width="3"/>
+          <g stroke="#C25B76" stroke-width="3" fill="none">
+            <path d="M180 250 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0"/>
+            <path d="M204 232 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0"/>
+            <path d="M228 214 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="2">
+            <circle cx="243" cy="160" r="6" fill="#6B4A2F"/><circle cx="252" cy="154" r="6" fill="#6B4A2F"/><circle cx="261" cy="160" r="6" fill="#6B4A2B"/>
+            <circle cx="252" cy="170" r="15" fill="#F2C9A0"/>
+            <rect x="239" y="184" width="27" height="34" rx="9" fill="#3E7C4F"/>
+            <rect x="241" y="216" width="10" height="26" fill="#B5122B"/>
+            <rect x="254" y="216" width="10" height="26" fill="#B5122B"/>
+            <circle cx="352" cy="150" r="15" fill="#F2C9A0"/>
+            <path d="M344 138 q8 -6 16 0" fill="none"/>
+            <rect x="338" y="164" width="28" height="36" rx="9" fill="#2B6CB0"/>
+          </g>
+          <g transform="rotate(-8 355 194)">
+            <rect x="320" y="170" width="72" height="50" fill="#FFF9EC" stroke="#221F1A" stroke-width="2"/>
+            <line x1="326" y1="180" x2="386" y2="180" stroke="#221F1A" stroke-width="1.5"/>
+            <line x1="326" y1="186" x2="386" y2="186" stroke="#221F1A" stroke-width="1.5"/>
+            <text x="356" y="204" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="11" fill="#221F1A">LEI DO LIXO</text>
+          </g>
+          <g>
+            <rect x="118" y="38" width="182" height="56" rx="28" fill="#FFFFFF" stroke="#221F1A" stroke-width="3"/>
+            <path d="M204 92 l-10 20 l22 -14 z" fill="#FFFFFF" stroke="#221F1A" stroke-width="3"/>
+            <text x="209" y="62" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#221F1A">VAMOS TER QUE</text>
+            <text x="209" y="82" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#221F1A">MUDAR?</text>
+          </g>
+          <g>
+            <rect x="332" y="26" width="204" height="60" rx="30" fill="#FFFFFF" stroke="#221F1A" stroke-width="3"/>
+            <path d="M420 84 l8 20 l16 -16 z" fill="#FFFFFF" stroke="#221F1A" stroke-width="3"/>
+            <text x="434" y="52" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#221F1A">SIM, OS NOSSOS</text>
+            <text x="434" y="72" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#221F1A">HÁBITOS!</text>
+          </g>
+        </svg>
+        <figcaption>Recriação ilustrada da charge 1 do caderno — a casa “afundada” no lixo e o diálogo no telhado.</figcaption>
+      </figure>
+      <ul class="obs">
+        <li>A casa está quase <strong>submersa numa montanha de lixo</strong>: garrafas, latas, embalagens... o lixo “invadiu” até a casa da família.</li>
+        <li>No telhado, duas pessoas preocupadas conversam em <strong>balões de fala</strong>.</li>
+        <li>O diálogo diz: <em>“Vamos ter que mudar?” — “Sim, os nossos hábitos!”</em></li>
+        <li>O homem lê um jornal com manchete <strong>“LEI DO LIXO”</strong>: as leis ajudam, mas o foco da resposta está no comportamento das pessoas.</li>
+      </ul>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model">
+            <p class="t">Resposta modelo</p>
+            <p>O problema mostrado é o <strong>excesso de lixo e a poluição</strong>, causados pelo descarte incorreto — um problema que assola a sociedade brasileira, a ponto de o lixo “invadir” até as casas. A charge sugere a resolução no próprio diálogo dos personagens: é preciso <strong>mudar de hábitos</strong>, ou seja, consumir com responsabilidade e jogar lixo no lugar certo (separando, reciclando e reutilizando). A manchete “Lei do Lixo” reforça que as leis também participam da solução, mas a mudança principal é a atitude de cada pessoa.</p>
+          </div>
+        </div>
+      </div>
+      <div class="dica"><span class="t">Fique de olho:</span> em questão aberta sobre charge, cite <strong>o problema</strong> e <strong>a solução sugerida</strong> apontando onde ela aparece (aqui, nos balões de fala).</div>
+    </div>
+
+    <div class="card">
+      <span class="qtag">Questão 2</span>
+      <p class="q-text">Como podemos relacioná-la à charge do exercício número 1?</p>
+      <figure class="art">
+        <svg viewBox="0 0 560 400" role="img" aria-label="Recriação da charge 2: praia com garis varrendo e peixes com pernas saindo do mar carregando sacos de lixo">
+          <rect width="560" height="110" fill="#CFE8F0"/>
+          <rect y="110" width="560" height="110" fill="#2E8FA8"/>
+          <g stroke="#7FC4D6" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M20 140 q18 -8 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+            <path d="M0 176 q18 -8 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+            <path d="M20 206 q18 -8 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+          </g>
+          <rect y="220" width="560" height="120" fill="#EFD9A7"/>
+          <rect y="340" width="560" height="60" fill="#C9CDD1"/>
+          <line y1="340" x2="560" y2="340" stroke="#221F1A" stroke-width="3"/>
+          <g stroke="#221F1A" stroke-width="3">
+            <path d="M120 268 q34 -22 68 0 q-34 20 -68 0 z" fill="#E86A8A"/>
+            <path d="M188 268 l20 -12 v24 z" fill="#E86A8A"/>
+            <circle cx="136" cy="264" r="3.5" fill="#221F1A"/>
+            <line x1="136" y1="286" x2="130" y2="308" stroke-width="4"/><line x1="130" y1="308" x2="122" y2="310" stroke-width="4"/>
+            <line x1="156" y1="286" x2="152" y2="308" stroke-width="4"/><line x1="152" y1="308" x2="144" y2="310" stroke-width="4"/>
+            <path d="M204 246 q16 -10 30 0 q8 6 2 14 h-34 q-6 -8 2 -14 z" fill="#4A4A55"/>
+            <path d="M210 246 q10 -10 20 0" fill="none"/>
+            <path d="M112 240 q4 -8 8 0 q-4 6 -8 0 z" fill="#7FB6D9"/><path d="M104 252 q4 -8 8 0 q-4 6 -8 0 z" fill="#7FB6D9"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="3">
+            <path d="M240 288 q30 -20 60 0 q-30 18 -60 0 z" fill="#E86A8A"/>
+            <path d="M300 288 l18 -10 v20 z" fill="#E86A8A"/>
+            <circle cx="254" cy="284" r="3" fill="#221F1A"/>
+            <line x1="254" y1="304" x2="248" y2="324" stroke-width="4"/><line x1="248" y1="324" x2="240" y2="326" stroke-width="4"/>
+            <line x1="272" y1="304" x2="268" y2="324" stroke-width="4"/><line x1="268" y1="324" x2="260" y2="326" stroke-width="4"/>
+            <path d="M312 268 q14 -9 26 0 q7 5 2 12 h-30 q-5 -7 2 -12 z" fill="#4A4A55"/>
+            <path d="M318 268 q8 -9 16 0" fill="none"/>
+            <path d="M232 262 q4 -8 8 0 q-4 6 -8 0 z" fill="#7FB6D9"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="2.5">
+            <path d="M408 236 q14 -14 28 0 l2 6 h-32 z" fill="#E06009"/>
+            <circle cx="422" cy="248" r="13" fill="#F2C9A0"/>
+            <rect x="406" y="260" width="32" height="46" rx="9" fill="#E06009"/>
+            <rect x="408" y="304" width="12" height="30" fill="#2B6CB0"/>
+            <rect x="424" y="304" width="12" height="30" fill="#2B6CB0"/>
+            <line x1="438" y1="268" x2="472" y2="330" stroke="#6B4A2F" stroke-width="5"/>
+            <rect x="462" y="326" width="30" height="14" rx="4" fill="#C98B4B"/>
+            <rect x="470" y="262" width="48" height="62" rx="7" fill="#E06009"/>
+            <text x="494" y="298" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="13" fill="#FFF9EC">LIXO</text>
+            <circle cx="482" cy="330" r="7" fill="#221F1A"/><circle cx="508" cy="330" r="7" fill="#221F1A"/>
+          </g>
+          <g fill="#E06009" stroke="#221F1A" stroke-width="1.5">
+            <rect x="452" y="344" width="10" height="6" transform="rotate(14 457 347)"/>
+            <rect x="466" y="348" width="12" height="6" transform="rotate(-10 472 351)"/>
+            <rect x="482" y="344" width="9" height="6" transform="rotate(20 486 347)"/>
+          </g>
+        </svg>
+        <figcaption>Recriação ilustrada da charge 2 — o mar tão sujo que os peixes saem da água carregando o próprio lixo, enquanto o garis limpa a orla.</figcaption>
+      </figure>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model">
+            <p class="t">Resposta modelo</p>
+            <p>As duas charges tratam <strong>do mesmo problema: o lixo e a poluição</strong>. Na charge 1, o lixo já invadiu a casa e os personagens percebem que é preciso mudar os hábitos. Na charge 2, vemos a <strong>consequência</strong> desse descuido: o mar está tão poluído que os peixes precisam sair da água carregando sacos de lixo, enquanto o garis trabalha para recuperar a praia. Assim, a segunda charge ilustra o resultado do problema criticado na primeira e reforça a mensagem: se não mudarmos os hábitos, o prejuízo chega até a natureza.</p>
+          </div>
+        </div>
+      </div>
+      <div class="dica"><span class="t">Fique de olho:</span> “relacionar” = achar o <strong>elo</strong> entre os dois textos. Aqui o elo é o tema (lixo/poluição): uma mostra o alerta, a outra mostra a consequência.</div>
+    </div>
+
+    <div class="card">
+      <span class="qtag">Questão 3</span>
+      <p class="q-text">As charges possuem linguagem multissemiótica. Explique.</p>
+      <p>“Semiótico” é tudo que produz <strong>significado</strong> (sistema de signos). “Multi” = vários. Então linguagem multissemiótica é a mensagem construída com <strong>mais de um tipo de linguagem ao mesmo tempo</strong>. Na charge, quem lê usa os olhos e a leitura juntas:</p>
+      <div class="semio">
+        <span class="chip">Verbal · as palavras dos balões e da legenda</span>
+        <span class="op">+</span>
+        <span class="chip">Visual · o desenho, a caricatura, as cores</span>
+        <span class="op">=</span>
+        <span class="chip result">o sentido completo da charge</span>
+      </div>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model">
+            <p class="t">Resposta modelo</p>
+            <p>A charge possui linguagem multissemiótica porque combina <strong>dois ou mais sistemas de significação em uma única mensagem</strong>: a linguagem verbal, presente no texto dos balões de fala, e a linguagem visual (não verbal), presente no desenho, na caricatura e nas cores. O sentido da charge nasce da <strong>interação entre imagem e texto</strong> — separados, nenhum dos dois explica sozinho a crítica; juntos, eles constroem o humor e o questionamento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="qtag">Questão 4</span>
+      <p class="q-text">A charge é um gênero textual muito presente em jornais, revistas e portais de notícias. Qual é o principal objetivo desse gênero?</p>
+      <div class="mc" data-id="q4">
+        <div class="opts">
+          <button class="opt" data-ok="0"><span class="let">a)</span>Informar o leitor de forma objetiva e imparcial sobre um acontecimento, apresentando dados e fontes.</button>
+          <button class="opt" data-ok="0"><span class="let">b)</span>Narrar uma história fictícia, com personagens, enredo e desfecho, para entreter o leitor.</button>
+          <button class="opt" data-ok="1"><span class="let">c)</span>Criticar de forma humorística e irônica fatos atuais, geralmente políticos ou sociais, por meio da caricatura e da sátira.</button>
+          <button class="opt" data-ok="0"><span class="let">d)</span>Divulgar um produto ou serviço, convencendo o leitor a consumi-lo.</button>
+          <button class="opt" data-ok="0"><span class="let">e)</span>Ensinar o passo a passo de uma atividade, orientando o leitor em suas ações.</button>
+        </div>
+        <p class="why" hidden><strong>Resposta: c.</strong> Charge critica fatos atuais com humor, ironia, caricatura e sátira. As outras descrevem outros gêneros: a) notícia/reportagem; b) narrativa (conto, conto de fadas); d) publicidade/propaganda; e) instrucional/manual.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ============ CORDEL ============ -->
+  <section class="panel" id="cordel" role="tabpanel">
+    <div class="sec-head">
+      <div class="badge">📜</div>
+      <div>
+        <h2>Cordel: verso de papel pardo</h2>
+        <p class="sec-sub">Questões 5 e 6 · literatura popular nordestina e intertextualidade</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>O que é cordel?</h3>
+      <p>Cordel é a <strong>literatura de corda</strong> do Nordeste brasileiro: poemas curtos, com <strong>rima e ritmo</strong>, impressos em folhinhas e expostos para venda em <strong>cordas</strong> — daí o nome. As folhas ganham desenhos de <strong>xilogravura</strong> (gravura em madeira, com formas fortes e contrastes). Os temas vêm do cotidiano: trabalho, Festa, humor, romance, crítica e aventura no sertão.</p>
+      <p>O cordel de prova, <em>“Chapeuzinho do Sertão”</em>, é um exemplo perfeito: pega uma história famosa e a <strong>reconta com roupa de sertão</strong>.</p>
+      <figure class="art">
+        <svg viewBox="0 0 560 340" role="img" aria-label="Cena de cordel em estilo xilogravura: sol, mandacaru, menina de chapéu vermelho com cesto, lobo e vaqueiro a cavalo no sertão">
+          <rect width="560" height="340" fill="#F6E7C6"/>
+          <circle cx="470" cy="66" r="36" fill="#E06009" stroke="#221F1A" stroke-width="3"/>
+          <g stroke="#221F1A" stroke-width="3" stroke-linecap="round">
+            <line x1="470" y1="16" x2="470" y2="24"/><line x1="470" y1="108" x2="470" y2="116"/>
+            <line x1="420" y1="66" x2="428" y2="66"/><line x1="512" y1="66" x2="520" y2="66"/>
+            <line x1="435" y1="31" x2="441" y2="37"/><line x1="499" y1="95" x2="505" y2="101"/>
+            <line x1="505" y1="31" x2="499" y2="37"/><line x1="441" y1="95" x2="435" y2="101"/>
+          </g>
+          <rect y="248" width="560" height="92" fill="#E0B36A"/>
+          <line y1="248" x2="560" y2="248" stroke="#221F1A" stroke-width="3"/>
+          <g fill="#3E7C4F" stroke="#221F1A" stroke-width="3">
+            <rect x="62" y="140" width="18" height="110" rx="9"/>
+            <rect x="38" y="168" width="16" height="14" rx="7"/>
+            <rect x="38" y="140" width="14" height="42" rx="7"/>
+            <rect x="86" y="180" width="16" height="14" rx="7"/>
+            <rect x="88" y="152" width="14" height="42" rx="7"/>
+            <rect x="520" y="196" width="14" height="54" rx="7"/>
+            <rect x="506" y="212" width="12" height="12" rx="6"/>
+          </g>
+          <g stroke="#4A3B28" stroke-linecap="round" fill="none">
+            <path d="M170 248 v-58" stroke-width="8"/>
+            <path d="M170 200 l-20 -20 M170 208 l22 -24 M170 190 l-10 -16 M170 184 l12 -14" stroke-width="5"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="3">
+            <path d="M246 170 q34 -30 68 0 z" fill="#B5122B"/>
+            <circle cx="280" cy="182" r="14" fill="#F2C9A0"/>
+            <path d="M280 196 l-26 56 h52 z" fill="#B5122B"/>
+            <line x1="262" y1="212" x2="244" y2="228" stroke-width="4"/>
+            <line x1="298" y1="212" x2="316" y2="226" stroke-width="4"/>
+            <path d="M310 226 h34 l-6 26 h-22 z" fill="#8A5A33"/>
+            <path d="M314 226 q13 -12 26 0" fill="none"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="3">
+            <ellipse cx="420" cy="222" rx="42" ry="22" fill="#3A3A42"/>
+            <circle cx="462" cy="200" r="17" fill="#3A3A42"/>
+            <path d="M452 186 l-4 -14 l12 8 z" fill="#3A3A42"/>
+            <path d="M468 186 l4 -14 l-12 8 z" fill="#3A3A42"/>
+            <path d="M380 214 q-22 -6 -26 -26" fill="none"/>
+            <rect x="398" y="240" width="8" height="18" fill="#3A3A42"/>
+            <rect x="416" y="240" width="8" height="18" fill="#3A3A42"/>
+            <rect x="434" y="240" width="8" height="18" fill="#3A3A42"/>
+            <circle cx="466" cy="198" r="3" fill="#F7C948"/>
+          </g>
+          <g stroke="#221F1A" stroke-width="2.5">
+            <path d="M108 262 q16 -12 32 0 q4 4 0 8 h-32 q-4 -4 0 -8 z" fill="#6B4A2F"/>
+            <line x1="124" y1="262" x2="124" y2="240" stroke-width="4"/>
+            <circle cx="124" cy="234" r="8" fill="#F2C9A0"/>
+            <path d="M116 230 q8 -8 16 0" fill="none" stroke-width="3"/>
+            <line x1="112" y1="270" x2="108" y2="286" stroke-width="4"/><line x1="136" y1="270" x2="140" y2="286" stroke-width="4"/>
+          </g>
+        </svg>
+        <figcaption>Cena de cordel em estilo xilogravura: o sertão, a menina do chapéu rubro com o cesto, o Lobo esperto e o vaqueiro valente.</figcaption>
+      </figure>
+    </div>
+
+    <div class="card soft">
+      <h3>O cordel da prova, com palavras de sertão marcadas</h3>
+      <div class="cordel">
+        <h4>Chapeuzinho do Sertão</h4>
+        <p>Era uma vez no <mark>sertão</mark>,<br>Numa tarde ensolarada,<br>Uma menina faceira<br>De sua mãe muito amada,<br>Que usava um chapéu rubro<br>Pra fugir da <mark>quentura braba</mark>.</p>
+        <p>Sua mãe lhe deu um cesto<br>Com <mark>rapadura e sequilho</mark>:<br>— Leve logo pra vovó,<br>Mas não saia desse trilho,<br>Pois na mata mora um Lobo<br>Que de bom não tem um brilho!</p>
+        <p>A menina foi cantando<br>Pela <mark>estrada de chão batido</mark>,<br>Mas o Lobo, muito esperto,<br>Escutou o seu zumbido<br>E chegou bem mais depressa<br>Com um plano escondido.</p>
+        <p>Engoliu a pobre velha<br>Numa só abocanhada,<br>Vestiu a roupa de <mark>chita</mark><br>E deitou-se na calçada...<br>Mas um valente <mark>vaqueiro</mark><br>Resolveu toda a parada!</p>
+      </div>
+      <p style="margin-top:12px">As palavras marcadas são as <strong>pistas do ambiente</strong>: todas pertencem ao mundo do sertão nordestino. Guarde-as — elas respondem a questão 6.</p>
+    </div>
+
+    <div class="card">
+      <span class="qtag">Questão 5</span>
+      <p class="q-text">Este cordel estabelece intertextualidade com um conto de fadas. Qual?</p>
+      <p><strong>Intertextualidade</strong> é quando um texto “conversa” com outro: citado, recontado, parodiado ou adaptado. Aqui, o cordel pega o enredo de um conto que todo mundo conhece e o veste de sertão:</p>
+      <table class="tbl">
+        <tr><th>No cordel “Chapeuzinho do Sertão”</th><th>No conto clássico</th></tr>
+        <tr><td>Menina com <strong>chapéu rubro</strong></td><td><strong>Chapeuzinho Vermelho</strong> (a capa/charuto vermelho)</td></tr>
+        <tr><td>Cesto com <strong>rapadura e sequilho</strong></td><td>Cesta com bolo e vinho (em versões francesas)</td></tr>
+        <tr><td>“Leve logo pra <strong>vovó</strong>”</td><td>Ir até a casa da avozinha</td></tr>
+        <tr><td>“<strong>Não saia desse trilho</strong>”</td><td>O aviso para não sair do caminho</td></tr>
+        <tr><td><strong>Lobo</strong> esperto que engana e“engole” a velha</td><td>O Lobo que se disfarça de avó</td></tr>
+        <tr><td><strong>Vaqueiro</strong> valente resolve tudo</td><td>Caçador/lenhador que salva os dois</td></tr>
+      </table>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model">
+            <p class="t">Resposta modelo</p>
+            <p>O cordel estabelece intertextualidade com o conto de fadas <strong>“Chapeuzinho Vermelho”</strong> (versão popular de Charles Perrault / Irmãos Grimm). Os elementos se mantêm — a menina do chapéu vermelho, a viagem à casa da avó, o aviso da mãe para não sair do caminho, o Lobo enganador e o resgate no final —, mas a história é <strong>adaptada para o sertão</strong>: a capa vira chapéu rubro, a cesta leva rapadura e sequilho, e o salvador é um vaqueiro em vez de lenhador.</p>
+          </div>
+        </div>
+      </div>
+      <div class="dica"><span class="t">Fique de olho:</span> intertextualidade se prova com <strong>elementos em comum</strong>. Cite pelo menos três (chapéu/ capa vermelho, vovó, Lobo, aviso do caminho).</div>
+    </div>
+
+    <div class="card">
+      <span class="qtag">Questão 6</span>
+      <p class="q-text">Onde este cordel está ambientado?</p>
+      <p>Ambientação = <strong>onde (e quando) a história acontece</strong>. Para responder, procure as palavras que pintam o lugar:</p>
+      <ul class="obs">
+        <li>“Era uma vez no <strong>sertão</strong>” — o próprio verso 1 entrega o lugar.</li>
+        <li><strong>“Quentura braba”</strong> e “tarde ensolarada”: o calor forte do sertão.</li>
+        <li><strong>“Estrada de chão batido”</strong>: caminho de terra típico do interior nordestino.</li>
+        <li><strong>“Rapadura e sequilho”</strong>: comida típica da região.</li>
+        <li><strong>“Vaqueiro”</strong> e <strong>“roupa de chita”</strong>: personagens e tecidos do sertão.</li>
+      </ul>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model">
+            <p class="t">Resposta modelo</p>
+            <p>O cordel está ambientado <strong>no sertão, no interior da região Nordeste do Brasil</strong>. Isso aparece logo no primeiro verso (“Era uma vez no sertão”) e se confirma nas pistas do texto: a quentura braba, a estrada de chão batido, a comida típica (rapadura e sequilho), a roupa de chita e a presença do vaqueiro.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card soft">
+      <h3>Treino rápido</h3>
+      <div class="mc" data-id="c1">
+        <p class="q-text" style="margin-bottom:4px">1) O cordel “Chapeuzinho do Sertão” reconta qual conto de fadas?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0"><span class="let">a)</span>Branca de Neve.</button>
+          <button class="opt" data-ok="1"><span class="let">b)</span>Chapeuzinho Vermelho.</button>
+          <button class="opt" data-ok="0"><span class="let">c)</span>A Bela Adormecida.</button>
+          <button class="opt" data-ok="0"><span class="let">d)</span>João e o Pé de Feijão.</button>
+        </div>
+        <p class="why" hidden><strong>Resposta: b.</strong> Menina do chapéu vermelho, viagem à vovó, o Lobo e o resgate: é a estrutura de “Chapeuzinho Vermelho”, adaptada ao sertão.</p>
+      </div>
+      <div class="mc" data-id="c2" style="margin-top:18px">
+        <p class="q-text" style="margin-bottom:4px">2) Qual elemento da história NÃO combina com o ambiente do sertão?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0"><span class="let">a)</span>A estrada de chão batido.</button>
+          <button class="opt" data-ok="0"><span class="let">b)</span>O cesto com rapadura e sequilho.</button>
+          <button class="opt" data-ok="1"><span class="let">c)</span>O trenó puxado por renas na neve.</button>
+          <button class="opt" data-ok="0"><span class="let">d)</span>O valente vaqueiro.</button>
+        </div>
+        <p class="why" hidden><strong>Resposta: c.</strong> Trenó e neve combinam com climas frios (como os contos europeus); no sertão nordestino o clima é quente — “quentura braba”.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ============ FATO × OPINIÃO ============ -->
+  <section class="panel" id="fato" role="tabpanel">
+    <div class="sec-head">
+      <div class="badge">⚖️</div>
+      <div>
+        <h2>Fato ou opinião?</h2>
+        <p class="sec-sub">Questão 7 · texto sobre o El Niño</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>A diferença em uma frase</h3>
+      <p><strong>Fato</strong> é o que acontece, o que pode ser <strong>provado e conferido</strong> (dados, documentos, observação científica). <strong>Opinião</strong> é o que <strong>alguém pensa, sente ou julga</strong> sobre algo — não dá para provar se é verdadeira ou falsa.</p>
+      <p>Procure as <strong>marcas de opinião</strong> no texto:</p>
+      <div class="chips">
+        <span class="chip-link" style="cursor:default">“na minha opinião”</span>
+        <span class="chip-link" style="cursor:default">“deveriam / deviam”</span>
+        <span class="chip-link" style="cursor:default">“é um absurdo”</span>
+        <span class="chip-link" style="cursor:default">“eu acho / considero”</span>
+        <span class="chip-link" style="cursor:default">“o mais... que existe”</span>
+        <span class="chip-link" style="cursor:default">“é importante / é errado”</span>
+      </div>
+      <p style="margin-top:12px">Já as frases de <strong>fato</strong> trazem informação que se confere: “a água aquece”, “o Sul tende a ter mais chuva”, “o fenômeno ocorre no Pacífico”.</p>
+    </div>
+
+    <div class="card soft">
+      <h3>O texto da questão</h3>
+      <div class="cordel" style="border-style:solid">
+        <p>O El Niño é um aquecimento fora do normal das águas do Oceano Pacífico na faixa próxima à linha do Equador. No Brasil, o Sul tende a ter mais chuva, enquanto áreas do Norte e do Nordeste podem enfrentar períodos mais secos. Em anos de El Niño mais intenso, o planeta costuma registrar calor acima da média. <mark>Na minha opinião</mark>, os governos <mark>deveriam</mark> investir muito mais em prevenção, pois <mark>é um absurdo</mark> que as cidades ainda não estejam preparadas para as chuvas. <mark>Com certeza</mark>, o El Niño é <mark>o fenômeno mais perigoso que existe</mark>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="qtag">Questão 7 · jogo</span>
+      <p class="q-text">Classifique cada afirmação como FATO (F) ou OPINIÃO (O). Toque em F ou O em cada frase — o jogo explica o porquê de cada resposta.</p>
+
+      <div class="fo-row" data-ans="F">
+        <p>1) O El Niño é um aquecimento anormal das águas do Oceano Pacífico próximo à linha do Equador.</p>
+        <div class="fo-btns"><button class="fo-btn" data-v="F">F</button><button class="fo-btn" data-v="O">O</button></div>
+        <p class="why" hidden><strong>Fato.</strong> É informação científica que se confere com dados de oceanografia e meteorologia — pode ser provada.</p>
+      </div>
+      <div class="fo-row" data-ans="O">
+        <p>2) Os governos deveriam investir muito mais em prevenção.</p>
+        <div class="fo-btns"><button class="fo-btn" data-v="F">F</button><button class="fo-btn" data-v="O">O</button></div>
+        <p class="why" hidden><strong>Opinião.</strong> “Deveriam” é marca de recomendação/julgamento de valor: é o que o autor acha que deveria ser feito.</p>
+      </div>
+      <div class="fo-row" data-ans="F">
+        <p>3) No Brasil, o Sul tende a ter mais chuva durante o El Niño.</p>
+        <div class="fo-btns"><button class="fo-btn" data-v="F">F</button><button class="fo-btn" data-v="O">O</button></div>
+        <p class="why" hidden><strong>Fato.</strong> É uma tendência observada e registrada pelos estudos do clima — verificável em dados de chuva.</p>
+      </div>
+      <div class="fo-row" data-ans="O">
+        <p>4) É um absurdo que as cidades ainda não estejam preparadas para as chuvas.</p>
+        <div class="fo-btns"><button class="fo-btn" data-v="F">F</button><button class="fo-btn" data-v="O">O</button></div>
+        <p class="why" hidden><strong>Opinião.</strong> “É um absurdo” é avaliação pessoal: ninguém consegue provar que é absurdo como fato.</p>
+      </div>
+      <div class="fo-row" data-ans="O">
+        <p>5) O El Niño é o fenômeno mais perigoso que existe.</p>
+        <div class="fo-btns"><button class="fo-btn" data-v="F">F</button><button class="fo-btn" data-v="O">O</button></div>
+        <p class="why" hidden><strong>Opinião.</strong> O superlativo “o mais perigoso que existe” é julgamento pessoal — há outros fenômenos perigosos, e “o mais” não se prova.</p>
+      </div>
+
+      <p class="fo-result" id="foResult" hidden>Sequência completa: <strong>F – O – F – O – O</strong> → a alternativa correta da prova é a <strong>letra A</strong>. Você acertou <span id="foScore">0</span> de 5.</p>
+    </div>
+
+    <div class="card soft">
+      <div class="dica" style="margin:0"><span class="t">Macete de prova:</span> grife no enunciado e no texto as palavras “na minha opinião”, “deveriam”, “é um absurdo”, “mais/melhor/pior que existe”. Quem marca opinião quase sempre carrega uma dessas palavras — ou um superlativo.</div>
+    </div>
+  </section>
+
+  <!-- ============ CAMPANHA ============ -->
+  <section class="panel" id="campanha" role="tabpanel">
+    <div class="sec-head">
+      <div class="badge">🩸</div>
+      <div>
+        <h2>O cartaz que abraça</h2>
+        <p class="sec-sub">Questão 8 · peça publicitária do Ministério da Saúde</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>O que é uma peça publicitária?</h3>
+      <p>Campanhas de serviço público (como as do Ministério da Saúde) usam <strong>cartazes</strong> com três peças: uma <strong>imagem forte</strong>, um <strong>slogan</strong> (frase curta e chiclete que resume a mensagem) e um <strong>convite à ação</strong>. Quando imagem e slogan “conversam” entre si, dizemos que há <strong>coerência</strong> entre eles — e a questão 8 pergunta exatamente sobre isso.</p>
+      <figure class="art">
+        <svg viewBox="0 0 400 520" role="img" aria-label="Recriação do cartaz: dois braços entrelaçados com as mãos segurando um ao outro, gota de sangue e o slogan Doar sangue é compartilhar vida">
+          <defs>
+            <filter id="shad" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#7A4636" flood-opacity=".75"/>
+            </filter>
+          </defs>
+          <rect width="400" height="520" fill="#D89078"/>
+          <rect x="26" y="26" width="40" height="12" fill="#FFF9EC" opacity=".85"/>
+          <rect x="30" y="70" width="340" height="330" fill="none" stroke="#FFF9EC" stroke-width="2" opacity=".7"/>
+          <g stroke="#8A6547" stroke-width="2">
+            <rect x="160" y="60" width="64" height="280" rx="32" fill="#C99B76"/>
+            <rect x="200" y="240" width="64" height="280" rx="32" fill="#B98A68"/>
+            <ellipse cx="232" cy="250" rx="46" ry="27" fill="#B98A68"/>
+            <ellipse cx="192" cy="350" rx="46" ry="27" fill="#C99B76"/>
+          </g>
+          <g stroke="#7A5236" stroke-width="1.5" fill="none" stroke-linecap="round">
+            <path d="M206 240 v20"/><path d="M226 238 v22"/><path d="M246 240 v20"/>
+            <path d="M166 340 v20"/><path d="M186 338 v22"/><path d="M206 340 v20"/>
+          </g>
+          <path d="M320 396 q30 40 30 66 a30 30 0 1 1 -60 0 q0 -26 30 -66 z" fill="#B5122B" stroke="#221F1A" stroke-width="2"/>
+          <g stroke="#FFF9EC" stroke-width="3" stroke-linecap="round">
+            <line x1="306" y1="452" x2="334" y2="452"/><line x1="310" y1="464" x2="330" y2="464"/>
+          </g>
+          <g font-family="Baloo 2, sans-serif" font-weight="800" fill="#FFF9EC" text-anchor="middle" filter="url(#shad)">
+            <text x="200" y="170" font-size="30">DOAR SANGUE</text>
+            <text x="200" y="204" font-size="24">É COMPARTILHAR VIDA</text>
+          </g>
+        </svg>
+        <figcaption>Recriação ilustrada do cartaz da campanha “Doar sangue é compartilhar vida” — um braço segura o braço do outro, como num abraço.</figcaption>
+      </figure>
+      <ul class="obs">
+        <li>A imagem mostra <strong>dois braços entrelaçados</strong>: uma mão segura o braço do outro, gesto de <strong>apoio, união, cuidado</strong>.</li>
+        <li>O slogan diz: <strong>“Doar sangue é compartilhar vida.”</strong> Quem doa liga-se a quem recebe.</li>
+        <li>A gota vermelha reforça: o assunto é <strong>sangue / doação</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="qtag">Questão 8</span>
+      <p class="q-text">No cartaz, a imagem dos braços entrelaçados é coerente com o slogan, porque...</p>
+      <div class="mc" data-id="q8">
+        <div class="opts">
+          <button class="opt" data-ok="0"><span class="let">a)</span>comprova que todos são iguais perante a lei.</button>
+          <button class="opt" data-ok="0"><span class="let">b)</span>expressa a esperança das pessoas que buscam a cura.</button>
+          <button class="opt" data-ok="0"><span class="let">c)</span>representa o desejo de paz no mundo.</button>
+          <button class="opt" data-ok="1"><span class="let">d)</span>revela a união entre o doador e o receptor.</button>
+          <button class="opt" data-ok="0"><span class="let">e)</span>simboliza a luta contra o preconceito racial.</button>
+        </div>
+        <p class="why" hidden><strong>Resposta: d.</strong> Braços entrelaçados = união e apoio entre duas pessoas; o slogan fala de <em>compartilhar vida</em> entre quem doa e quem recebe. As outras trazem ideias que o cartaz não apresenta: lei (a), cura (b), paz no mundo (c), preconceito racial (e).</p>
+      </div>
+      <div class="dica"><span class="t">Fique de olho:</span> em questão de “imagem coerente com o slogan”, pergunte: <strong>o que a imagem mostra?</strong> (abraço/união) <strong>E o slogan diz?</strong> (compartilhar vida). A resposta é a opção que liga os dois.</div>
+    </div>
+  </section>
+  <!-- ============ SIMULADO ============ -->
+  <section class="panel" id="simulado" role="tabpanel">
+    <div class="sec-head">
+      <div class="badge">🎯</div>
+      <div>
+        <h2>Simulado oficial</h2>
+        <p class="sec-sub">As 8 questões, do jeito da prova · responda e confira na hora</p>
+      </div>
+    </div>
+
+    <div class="score">
+      <p class="big" id="scoreBig">0 / 8</p>
+      <div class="bar"><i id="scoreBar"></i></div>
+      <p class="msg" id="scoreMsg">Responda as questões deste simulado. Nas abertas, seja honesto(a): marque “acertei” só quando conseguir explicar com suas palavras.</p>
+    </div>
+
+    <div class="card disc" data-q="1" data-kind="open">
+      <span class="qtag">Questão 1</span>
+      <p class="q-text">(Charge 1) A charge apresenta um problema que assola a sociedade brasileira. Explique qual seria e como a charge sugere a resolução.</p>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model"><p>O problema é o <strong>excesso de lixo e a poluição</strong> causados pelo descarte incorreto. A resolução sugerida está no diálogo dos balões — “Vamos ter que mudar?” / “Sim, os nossos hábitos!” —: mudar de hábitos, consumindo com responsabilidade e jogando lixo no lugar certo. A manchete “Lei do Lixo” mostra que as leis também ajudam, mas a mudança principal é a atitude de cada pessoa.</p></div>
+        </div>
+      </div>
+      <div class="selfbtns">
+        <button class="btn small" data-self="ok">Acertei ✓</button>
+        <button class="btn small" data-self="rev">Vou rever ↻</button>
+      </div>
+    </div>
+
+    <div class="card disc" data-q="2" data-kind="open">
+      <span class="qtag">Questão 2</span>
+      <p class="q-text">(Charge 2) Como podemos relacioná-la à charge do exercício número 1?</p>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model"><p>As duas charges tratam <strong>do mesmo problema: o lixo e a poluição</strong>. A charge 1 mostra o alerta (o lixo invadiu a casa; é preciso mudar os hábitos); a charge 2 mostra a <strong>consequência</strong>: o mar tão poluído que os peixes saem da água carregando sacos de lixo, enquanto o garis recupera a praia. A segunda ilustra o resultado do descaso criticado na primeira.</p></div>
+        </div>
+      </div>
+      <div class="selfbtns">
+        <button class="btn small" data-self="ok">Acertei ✓</button>
+        <button class="btn small" data-self="rev">Vou rever ↻</button>
+      </div>
+    </div>
+
+    <div class="card disc" data-q="3" data-kind="open">
+      <span class="qtag">Questão 3</span>
+      <p class="q-text">As charges possuem linguagem multissemiótica. Explique.</p>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model"><p>Porque combinam <strong>dois ou mais sistemas de significação</strong> numa única mensagem: a linguagem <strong>verbal</strong> (texto dos balões) e a <strong>visual</strong> (desenho, caricatura, cores). O sentido nasce da interação entre imagem e texto: nenhum dos dois explica sozinho a crítica.</p></div>
+        </div>
+      </div>
+      <div class="selfbtns">
+        <button class="btn small" data-self="ok">Acertei ✓</button>
+        <button class="btn small" data-self="rev">Vou rever ↻</button>
+      </div>
+    </div>
+
+    <div class="card" data-q="4" data-kind="mc">
+      <span class="qtag">Questão 4</span>
+      <p class="q-text">A charge é um gênero textual muito presente em jornais, revistas e portais de notícias. Qual é o principal objetivo desse gênero?</p>
+      <div class="mc" data-id="sq4">
+        <div class="opts">
+          <button class="opt" data-ok="0"><span class="let">a)</span>Informar o leitor de forma objetiva e imparcial sobre um acontecimento, apresentando dados e fontes.</button>
+          <button class="opt" data-ok="0"><span class="let">b)</span>Narrar uma história fictícia, com personagens, enredo e desfecho, para entreter o leitor.</button>
+          <button class="opt" data-ok="1"><span class="let">c)</span>Criticar de forma humorística e irônica fatos atuais, geralmente políticos ou sociais, por meio da caricatura e da sátira.</button>
+          <button class="opt" data-ok="0"><span class="let">d)</span>Divulgar um produto ou serviço, convencendo o leitor a consumi-lo.</button>
+          <button class="opt" data-ok="0"><span class="let">e)</span>Ensinar o passo a passo de uma atividade, orientando o leitor em suas ações.</button>
+        </div>
+        <p class="why" hidden><strong>Resposta: c.</strong> Charge = crítica humorística e irônica de fatos atuais (caricatura + sátira). As outras descrevem notícia (a), narrativa (b), publicidade (d) e instrucional (e).</p>
+      </div>
+    </div>
+
+    <div class="card disc" data-q="5" data-kind="open">
+      <span class="qtag">Questão 5</span>
+      <p class="q-text">(Cordel) Este cordel estabelece intertextualidade com um conto de fadas. Qual?</p>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model"><p>Com <strong>“Chapeuzinho Vermelho”</strong>. Mantêm-se os elementos: menina do chapéu vermelho, viagem à vovó, aviso para não sair do caminho, Lobo enganador, resgate final — mas adaptados ao sertão (chapéu rubro, rapadura e sequilho, vaqueiro).</p></div>
+        </div>
+      </div>
+      <div class="selfbtns">
+        <button class="btn small" data-self="ok">Acertei ✓</button>
+        <button class="btn small" data-self="rev">Vou rever ↻</button>
+      </div>
+    </div>
+
+    <div class="card disc" data-q="6" data-kind="open">
+      <span class="qtag">Questão 6</span>
+      <p class="q-text">(Cordel) Onde este cordel está ambientado?</p>
+      <div class="reveal">
+        <button class="btn primary" data-reveal>Ver resposta modelo</button>
+        <div class="reveal-body" hidden>
+          <div class="model"><p><strong>No sertão</strong>, interior do Nordeste brasileiro: “Era uma vez no sertão”, quentura braba, estrada de chão batido, rapadura e sequilho, roupa de chita, vaqueiro.</p></div>
+        </div>
+      </div>
+      <div class="selfbtns">
+        <button class="btn small" data-self="ok">Acertei ✓</button>
+        <button class="btn small" data-self="rev">Vou rever ↻</button>
+      </div>
+    </div>
+
+    <div class="card" data-q="7" data-kind="mc">
+      <span class="qtag">Questão 7</span>
+      <p class="q-text">Classifique como F (fato) ou O (opinião): (1) O El Niño é um aquecimento anormal das águas do Pacífico próximo à linha do Equador. (2) Os governos deveriam investir muito mais em prevenção. (3) No Brasil, o Sul tende a ter mais chuva durante o El Niño. (4) É um absurdo que as cidades ainda não estejam preparadas para as chuvas. (5) O El Niño é o fenômeno mais perigoso que existe. Assinale a sequência correta:</p>
+      <div class="mc" data-id="sq7">
+        <div class="opts">
+          <button class="opt" data-ok="1"><span class="let">a)</span>F – O – F – O – O</button>
+          <button class="opt" data-ok="0"><span class="let">b)</span>F – F – O – O – F</button>
+          <button class="opt" data-ok="0"><span class="let">c)</span>O – O – F – F – O</button>
+          <button class="opt" data-ok="0"><span class="let">d)</span>F – O – O – F – O</button>
+          <button class="opt" data-ok="0"><span class="let">e)</span>O – F – F – O – F</button>
+        </div>
+        <p class="why" hidden><strong>Resposta: a.</strong> 1 e 3 são verificáveis (dados científicos); 2 (“deveriam”), 4 (“é um absurdo”) e 5 (“o mais perigoso que existe”) são avaliações pessoais.</p>
+      </div>
+    </div>
+
+    <div class="card" data-q="8" data-kind="mc">
+      <span class="qtag">Questão 8</span>
+      <p class="q-text">(Cartaz) No cartaz, a imagem dos braços entrelaçados é coerente com o slogan, porque...</p>
+      <div class="mc" data-id="sq8">
+        <div class="opts">
+          <button class="opt" data-ok="0"><span class="let">a)</span>comprova que todos são iguais perante a lei.</button>
+          <button class="opt" data-ok="0"><span class="let">b)</span>expressa a esperança das pessoas que buscam a cura.</button>
+          <button class="opt" data-ok="0"><span class="let">c)</span>representa o desejo de paz no mundo.</button>
+          <button class="opt" data-ok="1"><span class="let">d)</span>revela a união entre o doador e o receptor.</button>
+          <button class="opt" data-ok="0"><span class="let">e)</span>simboliza a luta contra o preconceito racial.</button>
+        </div>
+        <p class="why" hidden><strong>Resposta: d.</strong> Braços entrelaçados = união/apoio; o slogan “Doar sangue é compartilhar vida” liga quem doa a quem recebe.</p>
+      </div>
+    </div>
+
+    <div class="card soft" style="text-align:center">
+      <button class="btn" id="resetSim">Recomeçar o simulado ↻</button>
+    </div>
+  </section>
+
+  <!-- ============ CARTÕES ============ -->
+  <section class="panel" id="cartoes" role="tabpanel">
+    <div class="sec-head">
+      <div class="badge">🃏</div>
+      <div>
+        <h2>Cartões de memória</h2>
+        <p class="sec-sub">12 conceitos da prova · toque no cartão para virar</p>
+      </div>
+    </div>
+    <div class="fcs" id="fcs"></div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <p>Feito com carinho para o(a) estudante do 6º ano — Colégio Ordem e Progresso · 4º bimestre 2026.<br>Boa prova! Você estudou, treinou e chegou aqui: já é vitória. 🍀</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- abas ---------- */
+  var tabs = document.querySelectorAll(".tab");
+  var panels = document.querySelectorAll(".panel");
+  function go(id){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.dataset.target === id ? "true" : "false"); });
+    panels.forEach(function(p){ p.classList.toggle("active", p.id === id); });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ go(t.dataset.target); }); });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){ go(b.dataset.goto); });
+  });
+
+  /* ---------- respostas modelo ---------- */
+  document.querySelectorAll("[data-reveal]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var body = btn.parentElement.querySelector(".reveal-body");
+      var open = body.hidden;
+      body.hidden = !open;
+      btn.textContent = open ? "Esconder resposta" : "Ver resposta modelo";
+    });
+  });
+
+  /* ---------- estado do simulado ---------- */
+  var TOTAL = 8;
+  var state = { mc: {}, open: {} };
+  var scoreBig = document.getElementById("scoreBig");
+  var scoreBar = document.getElementById("scoreBar");
+  var scoreMsg = document.getElementById("scoreMsg");
+
+  function correctCount(){
+    var n = 0;
+    Object.keys(state.mc).forEach(function(k){ if (state.mc[k] === true) n++; });
+    Object.keys(state.open).forEach(function(k){ if (state.open[k] === "ok") n++; });
+    return n;
+  }
+  function answeredCount(){
+    return Object.keys(state.mc).length + Object.keys(state.open).length;
+  }
+  function renderScore(){
+    var c = correctCount(), a = answeredCount();
+    scoreBig.textContent = c + " / " + TOTAL;
+    scoreBar.style.width = Math.round((c / TOTAL) * 100) + "%";
+    if (a < TOTAL){
+      scoreMsg.textContent = "Você já respondeu " + a + " de " + TOTAL + ". Continue!";
+    } else if (c === TOTAL){
+      scoreMsg.textContent = "Perfeito! Gabaritou o simulado. Na prova, mantenha essa calma. 🏆";
+    } else if (c >= 6){
+      scoreMsg.textContent = "Muito bem! Revise só o que errou e refaça o simulado. 💪";
+    } else if (c >= 3){
+      scoreMsg.textContent = "Bom caminho! Volte aos temas e releia as explicações dos pontos fracos. 📚";
+    } else {
+      scoreMsg.textContent = "Sem pressa: estude um tema por dia usando as abas e volte ao simulado. 🌱";
+    }
+  }
+
+  /* ---------- múltipla escolha ---------- */
+  document.querySelectorAll(".mc").forEach(function(mc){
+    var opts = mc.querySelectorAll(".opt");
+    var why = mc.querySelector(".why");
+    var id = mc.dataset.id;
+    var counted = id.indexOf("sq") === 0;
+    opts.forEach(function(o){
+      o.addEventListener("click", function(){
+        if (mc.dataset.done) return;
+        mc.dataset.done = "1";
+        opts.forEach(function(x){
+          x.disabled = true;
+          if (x.dataset.ok === "1") x.classList.add("show");
+        });
+        var right = o.dataset.ok === "1";
+        o.classList.add(right ? "ok" : "no");
+        if (why) why.hidden = false;
+        if (counted){ state.mc[id] = right; renderScore(); }
+      });
+    });
+  });
+
+  /* ---------- questões abertas: autoavaliação ---------- */
+  document.querySelectorAll(".disc").forEach(function(card){
+    var q = card.dataset.q;
+    card.querySelectorAll("[data-self]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var v = btn.dataset.self;
+        card.classList.remove("marked-ok", "marked-rev");
+        card.classList.add(v === "ok" ? "marked-ok" : "marked-rev");
+        state.open[q] = v;
+        renderScore();
+      });
+    });
+  });
+
+  /* ---------- jogo fato x opinião ---------- */
+  var foRows = document.querySelectorAll(".fo-row");
+  var foScore = document.getElementById("foScore");
+  var foResult = document.getElementById("foResult");
+  foRows.forEach(function(row){
+    var btns = row.querySelectorAll(".fo-btn");
+    var why = row.querySelector(".why");
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        if (row.dataset.done) return;
+        row.dataset.done = "1";
+        var right = b.dataset.v === row.dataset.ans;
+        btns.forEach(function(x){
+          x.disabled = true;
+          if (x.dataset.v === row.dataset.ans) x.classList.add("ok");
+        });
+        if (!right) b.classList.add("no");
+        if (why) why.hidden = false;
+        var done = 0, hits = 0;
+        foRows.forEach(function(r){
+          if (r.dataset.done){ done++; if (!r.querySelector(".fo-btn.no")) hits++; }
+        });
+        foScore.textContent = hits;
+        if (done === foRows.length) foResult.hidden = false;
+      });
+    });
+  });
+
+  /* ---------- reiniciar simulado ---------- */
+  document.getElementById("resetSim").addEventListener("click", function(){
+    state = { mc: {}, open: {} };
+    document.querySelectorAll("#simulado .mc").forEach(function(mc){
+      delete mc.dataset.done;
+      mc.querySelectorAll(".opt").forEach(function(x){
+        x.disabled = false;
+        x.classList.remove("ok", "no", "show");
+      });
+      var w = mc.querySelector(".why"); if (w) w.hidden = true;
+    });
+    document.querySelectorAll("#simulado .disc").forEach(function(card){
+      card.classList.remove("marked-ok", "marked-rev");
+      var body = card.querySelector(".reveal-body");
+      var rb = card.querySelector("[data-reveal]");
+      if (body) body.hidden = true;
+      if (rb) rb.textContent = "Ver resposta modelo";
+    });
+    renderScore();
+  });
+
+  /* ---------- flashcards ---------- */
+  var CARDS = [
+    ["Charge", "História curtinha, com desenho e balões, que critica fatos do dia a dia com humor e ironia."],
+    ["Caricatura", "Desenho que exagera traços do rosto ou do comportamento para criar humor e crítica."],
+    ["Sátira", "Uso do humor e da ironia para criticar defeitos das pessoas e dos fatos sociais."],
+    ["Ironia", "Dizer o contrário do que se pensa (ou destacar o absurdo) para criticar de forma indireta."],
+    ["Linguagem multissemiótica", "Mensagem que une dois ou mais sistemas de signos: na charge, verbal (balões) + visual (desenho)."],
+    ["Cordel", "Literatura popular nordestina: poemas rimados em folhinhas, vendidos em cordas, com xilogravura."],
+    ["Xilogravura", "Técnica de gravura em madeira usada nos cordéis: formas fortes, preto e contraste."],
+    ["Intertextualidade", "Quando um texto conversa com outro: reconta, cita, parodia ou adapta (ex.: cordel x Chapeuzinho Vermelho)."],
+    ["Fato", "Afirmativa que pode ser provada e conferida: dados, observação, documentos."],
+    ["Opinião", "Afirmativa de julgamento ou gosto: não se prova. Marcas: “na minha opinião”, “deveriam”, “é um absurdo”."],
+    ["Slogan", "Frase curta e marcante da publicidade que resume a mensagem (ex.: “Doar sangue é compartilhar vida”)."],
+    ["Ambientação", "Lugar e tempo onde a história acontece (no cordel: o sertão nordestino)."]
+  ];
+  var wrap = document.getElementById("fcs");
+  CARDS.forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "fc";
+    b.type = "button";
+    b.setAttribute("aria-label", "Cartão: " + c[0] + ". Toque para virar.");
+    b.innerHTML = '<span class="fc-inner">' +
+      '<span class="fc-face fc-front"><span class="w">' + c[0] + '</span><span class="h">toque para virar</span></span>' +
+      '<span class="fc-face fc-back">' + c[1] + '</span></span>';
+    b.addEventListener("click", function(){ b.classList.toggle("flipped"); });
+    wrap.appendChild(b);
+  });
+
+  renderScore();
+})();
+</script>
+</body>
+</html>
+</body>
+</html>
