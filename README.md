@@ -5,7 +5,7 @@ Apostila **interativa** de revisão para o Exame Final de Língua Portuguesa do 
 
 ## Como usar
 
-Abra o arquivo **`Revisao_Exame_Final_Portugues_6ano.html`** com dois cliques
+Abra o arquivo **`index.html`** com dois cliques
 (qualquer navegador; funciona offline e pode ser impresso com `Ctrl+P`).
 
 ## O que tem dentro
@@ -33,5 +33,5 @@ Abra o arquivo **`Revisao_Exame_Final_Portugues_6ano.html`** com dois cliques
 
 ## Arquivos
 
-- `Revisao_Exame_Final_Portugues_6ano.html` — apostila interativa (arquivo único, autocontido).
+- `index.html` — apostila interativa (arquivo único, autocontido).
 - `1796296757769_revisao_caderno_6-_ano.pdf` — caderno de revisão original da escola (fonte das questões).
